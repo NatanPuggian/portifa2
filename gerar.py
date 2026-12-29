@@ -25,10 +25,10 @@ career=[
  ('Formação e certificações','Education and certifications','Uninter · Google · Meta','Uninter · Google · Meta','Tecnólogo em Design Gráfico pela Uninter e técnico em Informática. Certificações Google Analytics e Meta Blueprint.','Associate degree in Graphic Design from Uninter and a technical diploma in IT. Google Analytics and Meta Blueprint certifications.'),
 ]
 def gal(itens,rot_pt,rot_en):
-    return '<p class="rot rev">'+t(rot_pt,rot_en)+'</p><div class="galeria rev">'+''.join(f'<a href="img/{f}.jpg" target="_blank" rel="noopener"><img src="img/{f}.jpg" alt="{html.escape(a)}" width="{w}" height="{h}" loading="lazy"></a>' for f,a,w,h in itens)+'</div>'
-G_ARENA=gal([('arena-marca','Logo e identidade visual da Arena',1400,527),('arena-site','Site da Arena',1400,349),('arena-lp1','Landing page de afiliada',1081,760),('arena-lp2','Peça de campanha de afiliado',608,760),('arena-lp3','Identidade de campanha de afiliado',608,760),('arena-lp5','Landing page de afiliado',1081,760)],'Marca da Arena, site e páginas dos afiliados. Arraste para o lado.','Arena brand, website and affiliate pages. Swipe sideways.')
+    return '<p class="rot rev">'+t(rot_pt,rot_en)+'</p><div class="gwrap rev"><div class="galeria">'+''.join(f'<a href="img/{f}.jpg" target="_blank" rel="noopener"><img src="img/{f}.jpg" alt="{html.escape(a)}" width="{w}" height="{h}" loading="lazy"></a>' for f,a,w,h in itens)+'</div><button class="gb ant" type="button" aria-label="Imagens anteriores" hidden>&#8592;</button><button class="gb prox" type="button" aria-label="Próximas imagens" hidden>&#8594;</button></div>'
+G_ARENA=gal([('arena-marca','Logo e identidade visual da Arena',1400,527),('arena-site','Site da Arena',1400,349),('arena-lp1','Landing page de afiliada',1081,760),('arena-lp2','Peça de campanha de afiliado',608,760),('arena-lp3','Identidade de campanha de afiliado',608,760),('arena-lp5','Landing page de afiliado',1081,760)],'Marca da Arena, site e páginas dos afiliados.','Arena brand, website and affiliate pages.')
 G_ARENA+='<a class="elo rev" href="https://www.arenaafiliados.com.br/" target="_blank" rel="noopener">'+t('Ver o site da Arena','See the Arena website')+' ↗</a>'
-G_DUPLA=gal([('dupla-1','Resumo do mês no Instagram: 11 milhões de visualizações',464,760),('dupla-2','Post da Dupla Aposta',454,760),('dupla-3','Post da Dupla Aposta',474,760),('dupla-4','Post da Dupla Aposta',456,760),('dupla-5','Post da Dupla Aposta',454,760),('dupla-6','Post da Dupla Aposta',454,760)],'O resumo do mês e alguns dos posts. Arraste para o lado.','The monthly summary and some of the posts. Swipe sideways.')
+G_DUPLA=gal([('dupla-1','Resumo do mês no Instagram: 11 milhões de visualizações',464,760),('dupla-2','Post da Dupla Aposta',454,760),('dupla-3','Post da Dupla Aposta',474,760),('dupla-4','Post da Dupla Aposta',456,760),('dupla-5','Post da Dupla Aposta',454,760),('dupla-6','Post da Dupla Aposta',454,760)],'O resumo do mês e alguns dos posts.','The monthly summary and some of the posts.')
 def case(i,tp,te,sp,se,cp,ce,solp,sole,resp,rese,extra=''):
     lis=lambda xs:''.join(f'<li>{x}</li>' for x in xs)
     return f'''<section class="s caso" id="case{i}"><div class="w">
@@ -126,8 +126,13 @@ h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .col:last-child{border-color:var(--acento)}.col:last-child li{color:var(--tinta);font-weight:500}
 .rot{font-size:13px;color:var(--suave);margin-top:26px}
 .galeria{display:flex;gap:12px;overflow-x:auto;margin:10px -22px 0;padding:0 22px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.gwrap{position:relative}
+.gb{position:absolute;top:calc(50% - 6px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:var(--tinta);color:#fff;font:700 20px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:2}
+.gb[hidden]{display:none}.gb.ant{left:-8px}.gb.prox{right:-8px}.gb.prox{background:var(--acento)}
+.galeria{scrollbar-width:none;scroll-padding-left:22px}.galeria::-webkit-scrollbar{display:none}
 .galeria a{flex:none;scroll-snap-align:start;border-radius:12px;overflow:hidden;border:1px solid var(--linha);background:#111}
-.galeria img{height:230px;width:auto;max-width:none}
+.galeria{align-items:center}
+.galeria img{width:auto;height:auto;max-height:230px;max-width:80vw}
 .elo{display:inline-block;margin-top:6px;font-size:15px;font-weight:700;color:var(--acento);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
 .telas{margin-top:26px;display:grid;gap:14px}
 .telas a{display:block;text-decoration:none;background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
@@ -157,7 +162,7 @@ h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
  .tri{grid-template-columns:1fr 1.25fr 1fr;gap:30px}
  .cabeca{display:flex;justify-content:space-between;align-items:baseline;gap:24px}.cabeca .num{order:2;margin:0;white-space:nowrap}
  .telas{grid-template-columns:1fr 1fr;gap:18px}
- .galeria{margin-inline:0;padding-inline:0}.galeria img{height:250px}
+ .galeria{margin-inline:0;padding-inline:0;scroll-padding-left:0}.galeria img{height:250px;max-height:none;max-width:none}
 }
 '''
 H=lambda n,pt,en: f'<div class="cabeca rev">{cab(n,pt,en)}<h2>{t(pt,en)}</h2></div>'
@@ -256,6 +261,13 @@ page=f'''<!DOCTYPE html>
     el.classList.remove('rev');el.classList.add('sobe');io.observe(el);
   }});
   [].forEach.call(d.querySelectorAll('.rev'),function(el,i){{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)}});
+  [].forEach.call(d.querySelectorAll('.gwrap'),function(w){{
+    var g=w.querySelector('.galeria'),a=w.querySelector('.ant'),p=w.querySelector('.prox');
+    function up(){{a.hidden=g.scrollLeft<30;p.hidden=g.scrollLeft+g.clientWidth>g.scrollWidth-8}}
+    a.addEventListener('click',function(){{g.scrollBy({{left:-g.clientWidth*.8,behavior:'smooth'}})}});
+    p.addEventListener('click',function(){{g.scrollBy({{left:g.clientWidth*.8,behavior:'smooth'}})}});
+    g.addEventListener('scroll',up,{{passive:true}});addEventListener('resize',up);addEventListener('load',up);up();
+  }});
   var nav=[].slice.call(d.querySelectorAll('.barra .pill a'));
   function rola(){{
     var y=scrollY,h=root.scrollHeight-innerHeight;prog.style.width=(h>0?y/h*100:0)+'%';
