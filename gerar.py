@@ -22,9 +22,13 @@ skills=[
 career=[
  ('Growth Designer | Zippi','Growth Designer | Zippi','out 2026 – hoje','Oct 2026 – Present','Criativos de mídia paga para uma fintech de crédito voltada a pequenos empreendedores.','Paid media creatives for a credit fintech serving small business owners.'),
  ('Growth Designer | Grupo Dupla','Growth Designer | Grupo Dupla','out 2024 – set 2026','Oct 2024 – Sep 2026','Agência de performance para influenciadores do mercado esportivo. Entrei como designer e virei dono dos números de uma das operações: marca, site, aquisição, conversão, réguas automatizadas em WhatsApp, e-mail e Telegram, e conteúdo.','A performance agency for influencers in the sports market. I joined as a designer and came to own the numbers of one of its operations: brand, website, acquisition, conversion, automated journeys on WhatsApp, email and Telegram, and content.'),
- ('Web Designer | All Nations','Web Designer | All Nations','nov 2021 – out 2024','Nov 2021 – Oct 2024','Desenhei a experiência de um grande e-commerce B2B e ajustei o fluxo de compra com base nos dados de conversão.','Designed the experience of a large B2B e-commerce and refined the purchase flow based on conversion data.'),
+ ('Web Designer | All Nations','Web Designer | All Nations','nov 2021 – out 2024','Nov 2021 – Oct 2024','Desenhei a experiência de um grande e-commerce B2B e ajustei o fluxo de compra com base nos dados de conversão. Também participei do rebranding da marca do grupo.','Designed the experience of a large B2B e-commerce and refined the purchase flow based on conversion data. I also took part in rebranding the group.'),
  ('Formação e certificações','Education and certifications','Uninter · Google · Meta','Uninter · Google · Meta','Tecnólogo em Design Gráfico pela Uninter e técnico em Informática. Certificações Google Analytics e Meta Blueprint.','Associate degree in Graphic Design from Uninter and a technical diploma in IT. Google Analytics and Meta Blueprint certifications.'),
 ]
+def gal(itens,rot_pt,rot_en):
+    return '<p class="rot rev">'+t(rot_pt,rot_en)+'</p><div class="galeria rev">'+''.join(f'<a href="img/{f}.jpg" target="_blank" rel="noopener"><img src="img/{f}.jpg" alt="{html.escape(a)}" width="{w}" height="{h}" loading="lazy"></a>' for f,a,w,h in itens)+'</div>'
+G_ARENA=gal([('arena-marca','Logo e identidade visual da Arena',1400,527),('arena-site','Site da Arena',1400,349),('arena-lp1','Landing page de afiliada',1081,760),('arena-lp2','Peça de campanha de afiliado',608,760),('arena-lp3','Identidade de campanha de afiliado',608,760),('arena-lp5','Landing page de afiliado',1081,760)],'Marca da Arena, site e páginas dos afiliados. Arraste para o lado.','Arena brand, website and affiliate pages. Swipe sideways.')
+G_DUPLA=gal([('dupla-1','Resumo do mês no Instagram: 11 milhões de visualizações',464,760),('dupla-2','Post da Dupla Aposta',454,760),('dupla-3','Post da Dupla Aposta',474,760),('dupla-4','Post da Dupla Aposta',456,760),('dupla-5','Post da Dupla Aposta',454,760),('dupla-6','Post da Dupla Aposta',454,760)],'O resumo do mês e alguns dos posts. Arraste para o lado.','The monthly summary and some of the posts. Swipe sideways.')
 def case(i,tp,te,sp,se,cp,ce,solp,sole,resp,rese,extra=''):
     lis=lambda xs:''.join(f'<li>{x}</li>' for x in xs)
     return f'''<section class="s caso" id="case{i}"><div class="w">
@@ -37,13 +41,13 @@ def case(i,tp,te,sp,se,cp,ce,solp,sole,resp,rese,extra=''):
 </div></section>'''
 cases=[
  case(1,'+60 mil leads e +35 mil registros em três meses para uma agência de influenciadores','60k+ leads and 35k+ sign-ups in three months for an influencer agency',
-  'Na Arena Afiliados, construí a marca e depois conduzi a máquina que leva o lead da audiência até o registro.','At Arena Afiliados, I built the brand and then ran the machine that takes a lead from audience to sign-up.',
+  'Na Arena Afiliados eu respondia por toda a comunicação visual, da marca da agência às páginas de cada afiliado, e depois passei a conduzir o funil.','At Arena Afiliados I owned all visual communication, from the agency brand to each affiliate&#39;s pages, and later came to run the funnel.',
   'A Arena é uma agência de performance que conecta influenciadores a campanhas de marcas. Cada influenciador tinha audiência própria, e o resultado dependia de post avulso e do relacionamento de cada um. Sem sistema, a conversão oscilava de uma semana para a outra.',
   'Arena is a performance agency that connects influencers to brand campaigns. Each influencer had their own audience, and results depended on one-off posts and personal relationships. With no system, conversion swung from week to week.',
-  ['Fundação: identidade visual, site e presença da agência, para dar credibilidade a quem entra.','Aquisição: tráfego e canais de Telegram e WhatsApp que capturam e aquecem o lead.','Conversão: ofertas, landing pages, mecânicas de incentivo e fluxos automatizados até o registro.'],
-  ['Foundation: visual identity, website and presence for the agency, so newcomers trust it.','Acquisition: paid traffic plus Telegram and WhatsApp channels that capture and warm up leads.','Conversion: offers, landing pages, incentive mechanics and automated flows all the way to sign-up.'],
+  ['Marca: criei o logo, a identidade visual e o site da Arena.','Afiliados: identidade visual e landing pages de cada influenciador, cada um com a sua cara.','Funil: ofertas, mecânicas de incentivo e fluxos automatizados em Telegram e WhatsApp, do clique ao registro.'],
+  ['Brand: I created Arena&#39;s logo, visual identity and website.','Affiliates: visual identity and landing pages for each influencer, each with its own look.','Funnel: offers, incentive mechanics and automated flows on Telegram and WhatsApp, from click to sign-up.'],
   ['+60 mil leads gerados nos canais','+35 mil registros de maio a julho de 2026','Recorde histórico de resultado mensal da agência','Trabalho de time, com a mesma máquina rodando em vários canais'],
-  ['60k+ leads generated across channels','35k+ sign-ups from May to July 2026','The agency&#39;s all-time monthly record','Team effort, with the same machine running across several channels']),
+  ['60k+ leads generated across channels','35k+ sign-ups from May to July 2026','The agency&#39;s all-time monthly record','Team effort, with the same machine running across several channels'],extra=G_ARENA),
  case(2,'Custo por lead de R$ 10 para menos de R$ 3, com mais de 20 mil pessoas no canal','Cost per lead from R$10 to under R$3, with 20k+ people in the channel',
   'Como a gente corrigiu a conversão da entrada de um canal de Telegram antes de colocar escala em cima.','How we fixed the entry conversion of a Telegram channel before scaling it.',
   'O canal de um influenciador da agência trazia lead a cerca de R$ 10. Quando o volume começou a subir, apareceu um problema: muita gente entrava e pouca seguia adiante no funil.',
@@ -53,13 +57,13 @@ cases=[
   ['Custo por lead de cerca de R$ 10 para menos de R$ 3','Mais de 20 mil pessoas no canal','Maior escala que esse canal já tinha alcançado','Agosto de 2026, trabalho de time'],
   ['Cost per lead from around R$10 to under R$3','More than 20k people in the channel','The largest scale that channel had ever reached','August 2026, team effort']),
  case(3,'10 milhões de visualizações orgânicas em um mês numa conta de 2,8 milhões de seguidores','10 million organic views in one month on an account with 2.8 million followers',
-  'Um sistema de conteúdo e uma identidade visual para reativar o engajamento da Dupla Aposta.','A content system and a visual identity to bring Dupla Aposta&#39;s engagement back.',
+  'Como designer de social media da Dupla Aposta, montei um sistema de conteúdo e uma identidade visual para reativar o engajamento da conta.','As Dupla Aposta&#39;s social media designer, I built a content system and a visual identity to bring the account&#39;s engagement back.',
   'A conta tinha audiência grande e pouco ritmo. Cada post era uma decisão isolada, sem padrão visual, sem formato recorrente e sem aproveitar o calendário esportivo.',
   'The account had a large audience and little rhythm. Every post was a one-off decision, with no visual pattern, no recurring formats and no use of the sports calendar.',
   ['Identidade visual consistente, para a conta ser reconhecida no feed antes de ler o nome.','Formatos recorrentes que a audiência aprende a esperar.','Publicação atrelada a eventos ao vivo e enquetes diárias nos stories.'],
   ['A consistent visual identity, so the account is recognized in the feed before the name is read.','Recurring formats the audience learns to expect.','Publishing tied to live events, plus daily polls in stories.'],
-  ['10M+ visualizações orgânicas em um mês','Crescimento sem mídia paga','Rotina de conteúdo que o time seguiu tocando'],
-  ['10M+ organic views in one month','Growth with no paid media','A content routine the team kept running']),
+  ['11 milhões de visualizações em março, 173% acima de fevereiro','Crescimento sem mídia paga','Rotina de conteúdo que o time seguiu tocando'],
+  ['11 million views in March, 173% above February','Growth with no paid media','A content routine the team kept running'],extra=G_DUPLA),
  case(4,'Três páginas para escritórios de contabilidade de brasileiros nos EUA','Three pages for accounting firms run by Brazilians in the US',
   'Propostas de dezembro de 2026: texto, design e código, pensadas primeiro para o celular.','Proposals from December 2026: copy, design and code, built mobile first.',
   'São escritórios com nota máxima e centenas de avaliações no Google, e um site que não mostra nada disso. O cliente deles resolve tudo pelo celular e pelo WhatsApp.',
@@ -126,6 +130,10 @@ h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .col p,.col li{font-size:15px;color:var(--suave)}.col h3{margin-bottom:8px}
 .col ol,.col ul{padding-left:18px;display:grid;gap:8px}
 .col:last-child{border-color:var(--acento)}.col:last-child li{color:var(--tinta);font-weight:500}
+.rot{font-size:13px;color:var(--suave);margin-top:26px}
+.galeria{display:flex;gap:12px;overflow-x:auto;margin:10px -22px 0;padding:0 22px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.galeria a{flex:none;scroll-snap-align:start;border-radius:12px;overflow:hidden;border:1px solid var(--linha);background:#111}
+.galeria img{height:230px;width:auto;max-width:none}
 .vitrine{display:grid;gap:14px;margin-top:26px}
 .vitrine a{display:block;text-decoration:none;background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .vitrine a:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.1)}
@@ -150,6 +158,7 @@ h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
  .tri{grid-template-columns:1fr 1.25fr 1fr;gap:30px}
  .cabeca{display:flex;justify-content:space-between;align-items:baseline;gap:24px}.cabeca .num{order:2;margin:0;white-space:nowrap}
  .vitrine{max-width:760px}
+ .galeria{margin-inline:0;padding-inline:0}.galeria img{height:250px}
 }
 '''
 H=lambda n,pt,en: f'<div class="cabeca rev">{cab(n,pt,en)}<h2>{t(pt,en)}</h2></div>'
