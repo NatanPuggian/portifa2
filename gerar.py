@@ -20,7 +20,9 @@ skills=[
  ('Jeito de trabalhar','How I work','Hipótese antes da tela · Métrica depois da entrega · Autonomia','Hypothesis before the screen · Metrics after delivery · Ownership'),
 ]
 career=[
- ('Growth Designer | Zippi','Growth Designer | Zippi','out 2026 – hoje','Oct 2026 – Present','Criativos de mídia paga para uma fintech de crédito voltada a pequenos empreendedores.','Paid media creatives for a credit fintech serving small business owners.'),
+ ('Growth Designer | Zippi','Growth Designer | Zippi','out 2026 – hoje','Oct 2026 – Present','Fintech de crédito para pequenos empreendedores.','A credit fintech for small business owners.',
+  ['Crio anúncios para mídia paga em estático, motion e vídeo, da ideia à peça final.','Desenvolvo conceitos, roteiros e copies para testar diferentes mensagens com o público.','Montei um fluxo de produção com IA para criar mais peças e variações em menos tempo.','Uso os resultados dos testes para decidir os próximos criativos.'],
+  ['I create paid media ads in static, motion and video, from the idea to the final piece.','I develop concepts, scripts and copy to test different messages with the audience.','I built an AI production workflow to make more pieces and variations in less time.','I use test results to decide the next creatives.']),
  ('Growth Designer | Grupo Dupla','Growth Designer | Grupo Dupla','out 2024 – set 2026','Oct 2024 – Sep 2026','Agência de performance para influenciadores do mercado esportivo. Entrei como designer e virei dono dos números de uma das operações: marca, site, aquisição, conversão, réguas automatizadas em WhatsApp, e-mail e Telegram, e conteúdo.','A performance agency for influencers in the sports market. I joined as a designer and came to own the numbers of one of its operations: brand, website, acquisition, conversion, automated journeys on WhatsApp, email and Telegram, and content.'),
  ('Web Designer | All Nations','Web Designer | All Nations','nov 2021 – out 2024','Nov 2021 – Oct 2024','Desenhei a experiência de um grande e-commerce B2B e ajustei o fluxo de compra com base nos dados de conversão. Também participei do rebranding da marca do grupo.','Designed the experience of a large B2B e-commerce and refined the purchase flow based on conversion data. I also took part in rebranding the group.'),
  ('Formação e certificações','Education and certifications','Uninter · Google · Meta','Uninter · Google · Meta','Tecnólogo em Design Gráfico pela Uninter e técnico em Informática. Certificações Google Analytics e Meta Blueprint.','Associate degree in Graphic Design from Uninter and a technical diploma in IT. Google Analytics and Meta Blueprint certifications.'),
@@ -119,11 +121,12 @@ h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .hab{display:grid;gap:18px 40px;margin-top:26px}
 .hab div{border-top:1px solid var(--linha);padding-top:14px}.hab p{font-size:14.5px;color:var(--suave);margin-top:4px}
 .linha{margin-top:28px;border-left:2px solid var(--linha);padding-left:22px;display:grid;gap:26px}
-.linha li{list-style:none;position:relative}
-.linha li:before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 4px var(--fundo)}
-.linha li:first-child:before{background:var(--acento)}
+.linha>li{list-style:none;position:relative}
+.linha>li:before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 4px var(--fundo)}
+.linha>li:first-child:before{background:var(--acento)}
 .linha em{font-style:normal;font-size:13px;font-weight:600;color:var(--acento);display:block;margin-top:2px}
 .linha p{font-size:15px;color:var(--suave);margin-top:6px;max-width:70ch}
+.linha ul{list-style:disc;margin-top:8px;padding-left:18px;display:grid;gap:5px;max-width:70ch}.linha ul li{font-size:15px;color:var(--suave)}
 .divisor{background:var(--tinta);color:#fff;text-align:center;border:0}.divisor .lead{color:#b9b9c0;margin-inline:auto}
 .tri{display:grid;gap:22px;margin-top:28px}
 .col{border-left:3px solid var(--tinta);padding-left:16px}
@@ -210,7 +213,7 @@ page=f'''<!DOCTYPE html>
 </div></section>
 <section class="s" id="trajetoria"><div class="w">
   {H('04','Trajetória','Career path')}
-  <ul class="linha">{''.join(f'<li class="rev"><h3>{t(a,b)}</h3><em>{t(c,d)}</em><p>{t(e,f)}</p></li>' for a,b,c,d,e,f in career)}</ul>
+  <ul class="linha">{''.join(f'<li class="rev"><h3>{t(c[0],c[1])}</h3><em>{t(c[2],c[3])}</em><p>{t(c[4],c[5])}</p>'+(('<ul class="pt">'+''.join(f'<li>{x}</li>' for x in c[6])+'</ul><ul class="en">'+''.join(f'<li>{x}</li>' for x in c[7])+'</ul>') if len(c)>6 else '')+'</li>' for c in career)}</ul>
 </div></section>
 <section class="s divisor" id="cases"><div class="w">
   <h1 class="rev">Cases</h1>
