@@ -1,0 +1,251 @@
+import html
+def t(pt,en): return f'<span class="pt">{pt}</span><span class="en">{en}</span>'
+def cab(n,pt,en): return f'<p class="num">{n} · {t(pt,en)}</p>'
+nums=[
+ ('+60 mil','60k+','Leads gerados','Leads generated','Em três meses nos canais da Arena Afiliados, operação de time em que eu conduzia aquisição e conversão.','In three months across Arena Afiliados channels, a team operation where I ran acquisition and conversion.','c1'),
+ ('+35 mil','35k+','Registros no funil','Sign-ups through the funnel','Leads que viraram registro no mesmo período, de maio a julho de 2026.','Leads that became sign-ups in the same period, May to July 2026.','c2'),
+ ('10M+','10M+','Visualizações orgânicas','Organic views','Em um mês, com o sistema de conteúdo e a identidade visual de uma conta de 2,8 milhões de seguidores.','In one month, with the content system and visual identity of an account with 2.8 million followers.','c3'),
+ ('R$ 10 → R$ 3','R$10 → R$3','Custo por lead','Cost per lead','Caiu de cerca de R$ 10 para menos de R$ 3 no canal de Telegram de um influenciador da agência.','Dropped from around R$10 to under R$3 on the Telegram channel of one of the agency&#39;s influencers.','c4'),
+ ('+20 mil','20k+','Pessoas no canal','People in the channel','Entraram no mesmo canal depois que a conversão da entrada foi corrigida e a campanha ganhou escala.','Joined that same channel after the entry conversion was fixed and the campaign scaled.','c5'),
+ ('2º lugar','2nd place','Hackathon','Hackathon','Hackathon Brasil com Médicos Sem Fronteiras e ThoughtWorks, como UX designer do time.','Hackathon Brasil with Doctors Without Borders and ThoughtWorks, as the team&#39;s UX designer.','c6'),
+]
+skills=[
+ ('Growth Design','Growth Design','Aquisição · Ativação · Retenção · Funil de ponta a ponta','Acquisition · Activation · Retention · End-to-end funnel'),
+ ('Páginas e conversão','Pages and conversion','Landing pages · Sites de serviço · Copy · CTA · Celular primeiro','Landing pages · Service websites · Copy · CTA · Mobile first'),
+ ('Automação e CRM','Automation and CRM','n8n · Make · SendPulse · Fluxos de WhatsApp e Telegram · Webhooks','n8n · Make · SendPulse · WhatsApp and Telegram flows · Webhooks'),
+ ('Criativos com IA','AI creatives','Estáticos · Motion · Vídeo · Roteiro · Teste de mensagem','Static ads · Motion · Video · Scripts · Message testing'),
+ ('Conteúdo','Content','Sistema de formatos · Timing · Distribuição · Identidade visual','Format systems · Timing · Distribution · Visual identity'),
+ ('Web','Web','HTML e CSS · Next.js · Framer · Webflow · Figma','HTML and CSS · Next.js · Framer · Webflow · Figma'),
+ ('Produto','Product','Fluxos · Onboarding · Interface','Flows · Onboarding · Interface'),
+ ('Jeito de trabalhar','How I work','Hipótese antes da tela · Métrica depois da entrega · Autonomia','Hypothesis before the screen · Metrics after delivery · Ownership'),
+]
+career=[
+ ('Growth Designer | Zippi','Growth Designer | Zippi','out 2026 – hoje','Oct 2026 – Present','Criativos de mídia paga para uma fintech de crédito voltada a pequenos empreendedores.','Paid media creatives for a credit fintech serving small business owners.'),
+ ('Growth Designer | Grupo Dupla','Growth Designer | Grupo Dupla','até set 2026','until Sep 2026','Entrei como designer gráfico e assumi o funil da Arena Afiliados, agência de performance para influenciadores: marca, site, aquisição, conversão e automação. Também conduzi o conteúdo e a identidade da Dupla Aposta.','Joined as a graphic designer and took over the funnel at Arena Afiliados, a performance agency for influencers: brand, website, acquisition, conversion and automation. I also led content and identity for Dupla Aposta.'),
+ ('Projetos por demanda','Freelance projects','antes e em paralelo','before and alongside','Design, páginas e e-commerce para All Nations, Livaar e Núcleo Consultoria, sempre por meio de quem já atendia o cliente.','Design, pages and e-commerce for All Nations, Livaar and Núcleo Consultoria, always through partners who already served the client.'),
+ ('Design gráfico e identidade visual','Graphic design and visual identity','começo','the start','Onde tudo começou. Do design gráfico fui para identidade, depois produto, e daí para growth.','Where it all started. From graphic design I moved to identity, then product, then growth.'),
+]
+def case(i,tp,te,sp,se,cp,ce,solp,sole,resp,rese,extra=''):
+    lis=lambda xs:''.join(f'<li>{x}</li>' for x in xs)
+    return f'''<section class="s caso" id="case{i}"><div class="w">
+  <h2 class="rev">{t(tp,te)}</h2><p class="lead rev">{t(sp,se)}</p>
+  <div class="tri">
+    <div class="col rev"><h3>{t('Contexto','Context')}</h3><p>{t(cp,ce)}</p></div>
+    <div class="col rev"><h3>{t('O que eu fiz','What I did')}</h3><ol class="pt">{lis(solp)}</ol><ol class="en">{lis(sole)}</ol></div>
+    <div class="col rev"><h3>{t('Resultado','Results')}</h3><ul class="pt">{lis(resp)}</ul><ul class="en">{lis(rese)}</ul></div>
+  </div>{extra}
+</div></section>'''
+cases=[
+ case(1,'+60 mil leads e +35 mil registros em três meses para uma agência de influenciadores','60k+ leads and 35k+ sign-ups in three months for an influencer agency',
+  'Na Arena Afiliados, construí a marca e depois conduzi a máquina que leva o lead da audiência até o registro.','At Arena Afiliados, I built the brand and then ran the machine that takes a lead from audience to sign-up.',
+  'A Arena é uma agência de performance que conecta influenciadores a campanhas de marcas. Cada influenciador tinha audiência própria, e o resultado dependia de post avulso e do relacionamento de cada um. Sem sistema, a conversão oscilava de uma semana para a outra.',
+  'Arena is a performance agency that connects influencers to brand campaigns. Each influencer had their own audience, and results depended on one-off posts and personal relationships. With no system, conversion swung from week to week.',
+  ['Fundação: identidade visual, site e presença da agência, para dar credibilidade a quem entra.','Aquisição: tráfego e canais de Telegram e WhatsApp que capturam e aquecem o lead.','Conversão: ofertas, landing pages, mecânicas de incentivo e fluxos automatizados até o registro.'],
+  ['Foundation: visual identity, website and presence for the agency, so newcomers trust it.','Acquisition: paid traffic plus Telegram and WhatsApp channels that capture and warm up leads.','Conversion: offers, landing pages, incentive mechanics and automated flows all the way to sign-up.'],
+  ['+60 mil leads gerados nos canais','+35 mil registros de maio a julho de 2026','Recorde histórico de resultado mensal da agência','Trabalho de time, com a mesma máquina rodando em vários canais'],
+  ['60k+ leads generated across channels','35k+ sign-ups from May to July 2026','The agency&#39;s all-time monthly record','Team effort, with the same machine running across several channels']),
+ case(2,'Custo por lead de R$ 10 para menos de R$ 3, com mais de 20 mil pessoas no canal','Cost per lead from R$10 to under R$3, with 20k+ people in the channel',
+  'Como a gente corrigiu a conversão da entrada de um canal de Telegram antes de colocar escala em cima.','How we fixed the entry conversion of a Telegram channel before scaling it.',
+  'O canal de um influenciador da agência trazia lead a cerca de R$ 10. Quando o volume começou a subir, apareceu um problema: muita gente entrava e pouca seguia adiante no funil.',
+  'The channel of one of the agency&#39;s influencers was bringing leads at around R$10. As volume grew, a problem showed up: many people joined and few moved further down the funnel.',
+  ['Parei a escala e olhei a entrada: onde o lead chegava, o que via primeiro e o que era pedido dele.','Testei em sequência rápida vários fluxos de oferta, alguns com landing page própria.','Com a entrada convertendo, a campanha voltou a crescer com criativos novos.'],
+  ['Paused scaling and looked at the entry: where the lead landed, what they saw first and what was asked of them.','Ran several offer flows in quick succession, some with their own landing page.','Once the entry converted, the campaign grew again with new creatives.'],
+  ['Custo por lead de cerca de R$ 10 para menos de R$ 3','Mais de 20 mil pessoas no canal','Maior escala que esse canal já tinha alcançado','Agosto de 2026, trabalho de time'],
+  ['Cost per lead from around R$10 to under R$3','More than 20k people in the channel','The largest scale that channel had ever reached','August 2026, team effort']),
+ case(3,'10 milhões de visualizações orgânicas em um mês numa conta de 2,8 milhões de seguidores','10 million organic views in one month on an account with 2.8 million followers',
+  'Um sistema de conteúdo e uma identidade visual para reativar o engajamento da Dupla Aposta.','A content system and a visual identity to bring Dupla Aposta&#39;s engagement back.',
+  'A conta tinha audiência grande e pouco ritmo. Cada post era uma decisão isolada, sem padrão visual, sem formato recorrente e sem aproveitar o calendário esportivo.',
+  'The account had a large audience and little rhythm. Every post was a one-off decision, with no visual pattern, no recurring formats and no use of the sports calendar.',
+  ['Identidade visual consistente, para a conta ser reconhecida no feed antes de ler o nome.','Formatos recorrentes que a audiência aprende a esperar.','Publicação atrelada a eventos ao vivo e enquetes diárias nos stories.'],
+  ['A consistent visual identity, so the account is recognized in the feed before the name is read.','Recurring formats the audience learns to expect.','Publishing tied to live events, plus daily polls in stories.'],
+  ['10M+ visualizações orgânicas em um mês','Crescimento sem mídia paga','Rotina de conteúdo que o time seguiu tocando'],
+  ['10M+ organic views in one month','Growth with no paid media','A content routine the team kept running']),
+ case(4,'Três páginas para escritórios de contabilidade de brasileiros nos EUA','Three pages for accounting firms run by Brazilians in the US',
+  'Propostas de dezembro de 2026: texto, design e código, pensadas primeiro para o celular.','Proposals from December 2026: copy, design and code, built mobile first.',
+  'São escritórios com nota máxima e centenas de avaliações no Google, e um site que não mostra nada disso. O cliente deles resolve tudo pelo celular e pelo WhatsApp.',
+  'These firms have top ratings and hundreds of Google reviews, and websites that show none of it. Their clients sort everything out on their phones and on WhatsApp.',
+  ['Primeira tela com o benefício, a prova e um botão só.','Avaliações reais do Google, serviços pela frase que o cliente diz e WhatsApp como conversão.','Identidade tirada do material de cada escritório, em HTML e CSS puro, rápido e sem dependência.'],
+  ['A first screen with the benefit, the proof and a single button.','Real Google reviews, services named the way clients say them, and WhatsApp as the conversion.','Identity drawn from each firm&#39;s own material, in plain HTML and CSS, fast and dependency free.'],
+  ['Três páginas montadas em três dias','Propostas enviadas, ainda sem resposta','Nenhum resultado de conversão para mostrar por enquanto'],
+  ['Three pages built in three days','Proposals sent, no reply yet','No conversion results to show for now'],
+  extra='''<div class="vitrine rev">
+    <a href="https://izza-eta.vercel.app/" target="_blank" rel="noopener"><img src="img/izza.jpg" alt="IZZA Accounting Services" width="1200" height="630" loading="lazy"><span>IZZA Accounting Services ↗</span></a>
+    <a href="https://claudia-mauve-gamma.vercel.app/" target="_blank" rel="noopener"><img src="img/claudia.jpg" alt="Claudia Lima Tax &amp; Accounting" width="1200" height="630" loading="lazy"><span>Claudia Lima Tax &amp; Accounting ↗</span></a>
+  </div>'''),
+]
+css='''
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--fundo:#f6f5f1;--tinta:#1c1c1e;--suave:#5f5f66;--linha:#dcdad3;--acento:#e5431a;--branco:#fff;--ease:cubic-bezier(.16,1,.3,1);
+--c1:#e5431a;--c2:#1f8a5b;--c3:#2d6cdf;--c4:#d99a00;--c5:#7a3fd1;--c6:#1c1c1e}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--fundo);color:var(--tinta);line-height:1.55;-webkit-font-smoothing:antialiased}
+html[lang=pt-BR] .en,html[lang=en] .pt{display:none!important}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.barra{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;pointer-events:none}
+.barra>*{pointer-events:auto}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--acento);width:0;z-index:40}
+.pill{display:flex;background:var(--branco);border:1px solid var(--linha);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.pill a,.pill button{font:600 12px/1 Inter,sans-serif;letter-spacing:.04em;color:var(--tinta);background:none;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;text-decoration:none}
+.pill .on{background:var(--tinta);color:#fff}
+.dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:30;display:none;flex-direction:column;gap:9px}
+.dots a{width:10px;height:10px;border-radius:50%;background:var(--linha);transition:.3s var(--ease)}
+.dots a.on{background:var(--acento);transform:scale(1.35)}
+.s{min-height:100svh;display:flex;align-items:center;padding:84px 0 56px;border-bottom:1px solid var(--linha)}
+.w{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
+.num{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);margin-bottom:12px}
+h1{font-size:clamp(44px,13.5vw,112px);font-weight:800;letter-spacing:-.035em;line-height:.95;text-transform:uppercase}
+h2{font-size:clamp(28px,7.4vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.lead{font-size:clamp(16px,4.3vw,19px);color:var(--suave);margin-top:12px;max-width:62ch}
+.capa{text-align:center}.capa .w{display:flex;flex-direction:column;align-items:center}
+.capa .cargo{font-size:clamp(18px,5vw,24px);font-weight:700;margin-top:18px}
+.capa .tags{color:var(--suave);margin-top:6px;font-size:15px}
+.rolar{margin-top:56px;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--suave);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+.rolar i{width:22px;height:34px;border:2px solid var(--tinta);border-radius:12px;position:relative}
+.rolar i:after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--acento);animation:rola 1.6s var(--ease) infinite}
+@keyframes rola{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.sobre .frase{font-size:clamp(20px,5.6vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-top:6px;text-wrap:balance}
+.sobre .txt{font-size:17px;color:var(--suave);margin-top:18px;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips>span{font-size:13px;font-weight:600;background:var(--branco);border:1px solid var(--linha);border-radius:999px;padding:8px 14px}
+.grade{display:grid;gap:14px;margin-top:28px}
+.card{background:var(--branco);border:1px solid var(--linha);border-top:4px solid var(--k);border-radius:14px;padding:18px 18px 20px}
+.card b{display:block;font-size:clamp(30px,8.5vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.05;white-space:nowrap}
+.card strong{display:block;font-size:16px;margin-top:6px}.card p{font-size:14px;color:var(--suave);margin-top:6px}
+.hab{display:grid;gap:18px 40px;margin-top:26px}
+.hab div{border-top:1px solid var(--linha);padding-top:14px}.hab p{font-size:14.5px;color:var(--suave);margin-top:4px}
+.linha{margin-top:28px;border-left:2px solid var(--linha);padding-left:22px;display:grid;gap:26px}
+.linha li{list-style:none;position:relative}
+.linha li:before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 4px var(--fundo)}
+.linha li:first-child:before{background:var(--acento)}
+.linha em{font-style:normal;font-size:13px;font-weight:600;color:var(--acento);display:block;margin-top:2px}
+.linha p{font-size:15px;color:var(--suave);margin-top:6px;max-width:70ch}
+.divisor{background:var(--tinta);color:#fff;text-align:center;border:0}.divisor .lead{color:#b9b9c0;margin-inline:auto}
+.tri{display:grid;gap:22px;margin-top:28px}
+.col{border-left:3px solid var(--tinta);padding-left:16px}
+.col p,.col li{font-size:15px;color:var(--suave)}.col h3{margin-bottom:8px}
+.col ol,.col ul{padding-left:18px;display:grid;gap:8px}
+.col:last-child{border-color:var(--acento)}.col:last-child li{color:var(--tinta);font-weight:500}
+.vitrine{display:grid;gap:14px;margin-top:26px}
+.vitrine a{display:block;text-decoration:none;background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.vitrine a:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.1)}
+.vitrine span{display:block;padding:12px 14px;font-size:14px;font-weight:600}
+.fim{text-align:center;border:0}.fim .w{display:flex;flex-direction:column;align-items:center}
+.fim h2{font-size:clamp(40px,12vw,84px)}
+.fim .nome{font-size:22px;font-weight:800;color:var(--acento);margin-top:26px}
+.contatos{display:grid;gap:12px;margin-top:28px;width:100%;max-width:760px}
+.contatos a{display:block;text-align:left;text-decoration:none;background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:16px 18px;transition:border-color .2s}
+.contatos a:hover{border-color:var(--tinta)}
+.contatos small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--suave)}
+.contatos b{font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;border-radius:999px;background:var(--acento);color:#fff;font-weight:700;text-decoration:none;margin-top:26px}
+.rev{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rev.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.rolar i:after{animation:none}html{scroll-behavior:auto}}
+@media (min-width:700px){.grade{grid-template-columns:repeat(2,1fr)}.hab{grid-template-columns:repeat(2,1fr)}.vitrine{grid-template-columns:repeat(2,1fr)}.contatos{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){
+ html{scroll-snap-type:y proximity}.s{scroll-snap-align:start;padding:96px 0 64px}
+ .dots{display:flex}.barra{padding:16px 22px}.w{padding:0 56px}
+ .grade{grid-template-columns:repeat(3,1fr);gap:18px}.hab{grid-template-columns:repeat(4,1fr)}
+ .tri{grid-template-columns:1fr 1.25fr 1fr;gap:30px}
+ .cabeca{display:flex;justify-content:space-between;align-items:baseline;gap:24px}.cabeca .num{order:2;margin:0;white-space:nowrap}
+ .vitrine{max-width:760px}
+}
+'''
+H=lambda n,pt,en: f'<div class="cabeca rev">{cab(n,pt,en)}<h2>{t(pt,en)}</h2></div>'
+page=f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natan Puggian | Growth Designer</title>
+<meta name="description" content="Growth designer. Desenho, construo e automatizo funis de aquisição e conversão: da landing page ao fluxo de WhatsApp.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Natan Puggian | Growth Designer">
+<meta property="og:description" content="Aquisição, conversão e automação. Apresentação e cases.">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1e'/%3E%3Cpath d='M19 46V18h7l12 17V18h7v28h-7L26 29v17z' fill='%23fff'/%3E%3Ccircle cx='50' cy='48' r='5' fill='%23e5431a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>{css}</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="barra">
+  <div class="pill"><a href="#top" class="on">{t('Apresentação','Presentation')}</a><a href="#cases">Cases</a><a href="#contato">{t('Contato','Contact')}</a></div>
+  <div class="pill" role="group" aria-label="Idioma"><button data-l="pt-BR" class="on">PT</button><button data-l="en">EN</button></div>
+</div>
+<nav class="dots" id="dots" aria-hidden="true"></nav>
+<main>
+<section class="s capa" id="top"><div class="w">
+  <h1>Natan Puggian</h1>
+  <p class="cargo">Growth Designer</p>
+  <p class="tags">{t('Aquisição · Conversão · Automação','Acquisition · Conversion · Automation')}</p>
+  <a class="rolar" href="#sobre"><i></i>{t('ROLE','SCROLL')}</a>
+</div></section>
+<section class="s sobre" id="sobre"><div class="w">
+  <div class="rev">{cab('01','Sobre','About')}</div>
+  <p class="frase rev">{t('Design que leva a audiência até o resultado.','Design that takes an audience all the way to results.')}</p>
+  <p class="txt rev">{t('Oi, prazer! Sou o Natan Puggian, growth designer. Comecei no design gráfico, passei por identidade visual e produto, e hoje desenho, construo e automatizo funis de aquisição e conversão: da landing page ao fluxo de WhatsApp e Telegram, tudo ligado a uma métrica.','Hi, nice to meet you! I&#39;m Natan Puggian, a growth designer. I started in graphic design, moved through visual identity and product, and today I design, build and automate acquisition and conversion funnels: from the landing page to the WhatsApp and Telegram flow, all tied to a metric.')}</p>
+  <p class="txt rev">{t('Gosto de resolver o problema inteiro. Por isso pergunto o porquê antes de abrir o Figma e confiro o número depois que a entrega vai para o ar.','I like solving the whole problem. So I ask why before opening Figma, and I check the numbers after the work goes live.')}</p>
+  <div class="chips rev"><span>🌐 {t('100% remoto','100% remote')}</span><span>🗓️ UTC-3, BRT</span></div>
+</div></section>
+<section class="s" id="numeros"><div class="w">
+  {H('02','Números','Key numbers')}
+  <p class="lead rev">{t('Número só faz sentido com contexto. Estes são alguns resultados de onde trabalhei.','Numbers only mean something in context. Here are some results from places I&#39;ve worked.')}</p>
+  <div class="grade">{''.join(f'<div class="card rev" style="--k:var(--{k})"><b>{t(a,b)}</b><strong>{t(c,d)}</strong><p>{t(e,f)}</p></div>' for a,b,c,d,e,f,k in nums)}</div>
+</div></section>
+<section class="s" id="skills"><div class="w">
+  {H('03','Competências e ferramentas','Skills and tools')}
+  <div class="hab">{''.join(f'<div class="rev"><h3>{t(a,b)}</h3><p>{t(c,d)}</p></div>' for a,b,c,d in skills)}</div>
+</div></section>
+<section class="s" id="trajetoria"><div class="w">
+  {H('04','Trajetória','Career path')}
+  <ul class="linha">{''.join(f'<li class="rev"><h3>{t(a,b)}</h3><em>{t(c,d)}</em><p>{t(e,f)}</p></li>' for a,b,c,d,e,f in career)}</ul>
+</div></section>
+<section class="s divisor" id="cases"><div class="w">
+  <h1 class="rev">Cases</h1>
+  <p class="lead rev">{t('Quatro trabalhos, com contexto, o que eu fiz e o que saiu.','Four projects, with context, what I did and what came out of it.')}</p>
+</div></section>
+{''.join(cases)}
+<section class="s fim" id="contato"><div class="w">
+  <h2 class="rev">{t('Vamos conversar','Let&#39;s talk')}</h2>
+  <p class="lead rev">{t('Design que leva a audiência até o resultado.','Design that takes an audience all the way to results.')}</p>
+  <p class="nome rev">Natan Puggian</p>
+  <p class="rev" style="font-weight:700">Growth Designer</p>
+  <div class="contatos rev">
+    <a href="https://wa.me/5521966740046" target="_blank" rel="noopener"><small>WHATSAPP</small><b>+55 21 96674-0046</b></a>
+    <a href="https://www.linkedin.com/in/natan-puggian" target="_blank" rel="noopener"><small>LINKEDIN</small><b>/in/natan-puggian</b></a>
+    <a href="https://www.natanpuggian.com.br" target="_blank" rel="noopener"><small>{t('SITE','WEBSITE')}</small><b>natanpuggian.com.br</b></a>
+  </div>
+  <a class="btn rev" href="https://wa.me/5521966740046" target="_blank" rel="noopener">{t('Chamar no WhatsApp','Message me on WhatsApp')}</a>
+</div></section>
+</main>
+<script>
+(function(){{
+  var d=document,root=d.documentElement,secs=[].slice.call(d.querySelectorAll('.s')),dots=d.getElementById('dots'),prog=d.getElementById('prog');
+  var salvo=null;try{{salvo=localStorage.getItem('lang')}}catch(e){{}}
+  function lang(l){{root.lang=l;[].forEach.call(d.querySelectorAll('[data-l]'),function(b){{b.classList.toggle('on',b.dataset.l===l)}});try{{localStorage.setItem('lang',l)}}catch(e){{}}}}
+  lang(salvo||((navigator.language||'pt').toLowerCase().indexOf('pt')===0?'pt-BR':'en'));
+  [].forEach.call(d.querySelectorAll('[data-l]'),function(b){{b.addEventListener('click',function(){{lang(b.dataset.l)}})}});
+  secs.forEach(function(s){{var a=d.createElement('a');a.href='#'+s.id;dots.appendChild(a)}});
+  var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('on');io.unobserve(e.target)}}}})}},{{threshold:.12}});
+  [].forEach.call(d.querySelectorAll('.rev'),function(el,i){{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)}});
+  var nav=[].slice.call(d.querySelectorAll('.barra .pill a'));
+  function rola(){{
+    var y=scrollY,h=root.scrollHeight-innerHeight;prog.style.width=(h>0?y/h*100:0)+'%';
+    var at=0;secs.forEach(function(s,i){{if(s.offsetTop-innerHeight/2<=y)at=i}});
+    [].forEach.call(dots.children,function(a,i){{a.classList.toggle('on',i===at)}});
+    var id=secs[at].id,k=id==='contato'?2:(id==='cases'||id.indexOf('case')===0)?1:0;nav.forEach(function(a,i){{a.classList.toggle('on',i===k)}});
+  }}
+  addEventListener('scroll',rola,{{passive:true}});rola();
+}})();
+</script>
+</body>
+</html>
+'''
+assert '\u2014' not in page
+import re
+page=page.replace('R$ ','R$&nbsp;')
+page=re.sub(r'(\d) mil\b',r'\1&nbsp;mil',page)
+open('index.html','w').write(page); print(len(page))
