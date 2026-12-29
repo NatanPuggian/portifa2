@@ -12,7 +12,7 @@ nums=[
 skills=[
  ('Growth Design','Growth Design','Aquisição · Ativação · Retenção · Funil de ponta a ponta','Acquisition · Activation · Retention · End-to-end funnel'),
  ('Páginas e conversão','Pages and conversion','Landing pages · Sites de serviço · Copy · CTA · Celular primeiro','Landing pages · Service websites · Copy · CTA · Mobile first'),
- ('Automação e CRM','Automation and CRM','n8n · Make · SendPulse · Fluxos de WhatsApp e Telegram · Webhooks','n8n · Make · SendPulse · WhatsApp and Telegram flows · Webhooks'),
+ ('Automação e CRM','Automation and CRM','n8n · Make · SendPulse · WhatsApp (API oficial) · E-mail · Telegram · Segmentação de base','n8n · Make · SendPulse · WhatsApp (official API) · Email · Telegram · List segmentation'),
  ('Criativos com IA','AI creatives','Estáticos · Motion · Vídeo · Roteiro · Teste de mensagem','Static ads · Motion · Video · Scripts · Message testing'),
  ('Conteúdo','Content','Sistema de formatos · Timing · Distribuição · Identidade visual','Format systems · Timing · Distribution · Visual identity'),
  ('Web','Web','HTML e CSS · Next.js · Framer · Webflow · Figma','HTML and CSS · Next.js · Framer · Webflow · Figma'),
@@ -21,9 +21,9 @@ skills=[
 ]
 career=[
  ('Growth Designer | Zippi','Growth Designer | Zippi','out 2026 – hoje','Oct 2026 – Present','Criativos de mídia paga para uma fintech de crédito voltada a pequenos empreendedores.','Paid media creatives for a credit fintech serving small business owners.'),
- ('Growth Designer | Grupo Dupla','Growth Designer | Grupo Dupla','até set 2026','until Sep 2026','Entrei como designer gráfico e assumi o funil da Arena Afiliados, agência de performance para influenciadores: marca, site, aquisição, conversão e automação. Também conduzi o conteúdo e a identidade da Dupla Aposta.','Joined as a graphic designer and took over the funnel at Arena Afiliados, a performance agency for influencers: brand, website, acquisition, conversion and automation. I also led content and identity for Dupla Aposta.'),
- ('Projetos por demanda','Freelance projects','antes e em paralelo','before and alongside','Design, páginas e e-commerce para All Nations, Livaar e Núcleo Consultoria, sempre por meio de quem já atendia o cliente.','Design, pages and e-commerce for All Nations, Livaar and Núcleo Consultoria, always through partners who already served the client.'),
- ('Design gráfico e identidade visual','Graphic design and visual identity','começo','the start','Onde tudo começou. Do design gráfico fui para identidade, depois produto, e daí para growth.','Where it all started. From graphic design I moved to identity, then product, then growth.'),
+ ('Growth Designer | Grupo Dupla','Growth Designer | Grupo Dupla','out 2024 – set 2026','Oct 2024 – Sep 2026','Agência de performance para influenciadores do mercado esportivo. Entrei como designer e virei dono dos números de uma das operações: marca, site, aquisição, conversão, réguas automatizadas em WhatsApp, e-mail e Telegram, e conteúdo.','A performance agency for influencers in the sports market. I joined as a designer and came to own the numbers of one of its operations: brand, website, acquisition, conversion, automated journeys on WhatsApp, email and Telegram, and content.'),
+ ('Web Designer | All Nations','Web Designer | All Nations','nov 2021 – out 2024','Nov 2021 – Oct 2024','Desenhei a experiência de um grande e-commerce B2B e ajustei o fluxo de compra com base nos dados de conversão.','Designed the experience of a large B2B e-commerce and refined the purchase flow based on conversion data.'),
+ ('Formação e certificações','Education and certifications','Uninter · Google · Meta','Uninter · Google · Meta','Tecnólogo em Design Gráfico pela Uninter e técnico em Informática. Certificações Google Analytics e Meta Blueprint.','Associate degree in Graphic Design from Uninter and a technical diploma in IT. Google Analytics and Meta Blueprint certifications.'),
 ]
 def case(i,tp,te,sp,se,cp,ce,solp,sole,resp,rese,extra=''):
     lis=lambda xs:''.join(f'<li>{x}</li>' for x in xs)
