@@ -69,14 +69,6 @@ cases=[
     <a class="desk" href="https://izza-eta.vercel.app/" target="_blank" rel="noopener"><img src="img/izza-desk.jpg" alt="Primeira tela do site da IZZA Accounting Services no computador" width="1440" height="750" loading="lazy"><span>IZZA Accounting Services ↗</span></a>
     <a class="desk" href="https://claudia-mauve-gamma.vercel.app/" target="_blank" rel="noopener"><img src="img/claudia-desk.jpg" alt="Primeira tela do site da Claudia Lima Tax &amp; Accounting no computador" width="1440" height="750" loading="lazy"><span>Claudia Lima Tax &amp; Accounting ↗</span></a>
   </div>'''),
- case(4,'Um canal de Telegram arrumado na entrada antes de ganhar escala','A Telegram channel fixed at the entry before it scaled',
-  'Como a gente corrigiu a conversão da entrada de um canal de Telegram antes de colocar escala em cima.','How we fixed the entry conversion of a Telegram channel before scaling it.',
-  'O canal de um influenciador da agência trazia lead a cerca de R$ 10. Quando o volume começou a subir, apareceu um problema: muita gente entrava e pouca seguia adiante no funil.',
-  'The channel of one of the agency&#39;s influencers was bringing leads at around R$10. As volume grew, a problem showed up: many people joined and few moved further down the funnel.',
-  ['Parei a escala e olhei a entrada: onde o lead chegava, o que via primeiro e o que era pedido dele.','Testei em sequência rápida vários fluxos de oferta, alguns com landing page própria.','Com a entrada convertendo, a campanha voltou a crescer com criativos novos.'],
-  ['Paused scaling and looked at the entry: where the lead landed, what they saw first and what was asked of them.','Ran several offer flows in quick succession, some with their own landing page.','Once the entry converted, the campaign grew again with new creatives.'],
-  ['Custo por lead de cerca de R$ 10 para menos de R$ 3','Mais de 20 mil pessoas no canal','Maior escala que esse canal já tinha alcançado','Agosto de 2026, trabalho de time'],
-  ['Cost per lead from around R$10 to under R$3','More than 20k people in the channel','The largest scale that channel had ever reached','August 2026, team effort']),
 ]
 css='''
 *{box-sizing:border-box;margin:0;padding:0}
@@ -221,7 +213,7 @@ page=f'''<!DOCTYPE html>
 </div></section>
 <section class="s divisor" id="cases"><div class="w">
   <h1 class="rev">Cases</h1>
-  <p class="lead rev">{t('Quatro trabalhos, com contexto, o que eu fiz e o que saiu.','Four projects, with context, what I did and what came out of it.')}</p>
+  <p class="lead rev">{t('Três trabalhos, com contexto, o que eu fiz e o que saiu.','Three projects, with context, what I did and what came out of it.')}</p>
 </div></section>
 {''.join(cases)}
 <section class="s fim" id="contato"><div class="w">
