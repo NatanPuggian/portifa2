@@ -72,11 +72,11 @@ cases=[
   'These firms have top ratings and hundreds of Google reviews, and websites that show none of it. Their clients sort everything out on their phones and on WhatsApp.',
   ['Primeira tela com o benefício, a prova e um botão só.','Avaliações reais do Google, serviços pela frase que o cliente diz e WhatsApp como conversão.','Identidade tirada do material de cada escritório, em HTML e CSS puro, rápido e sem dependência.'],
   ['A first screen with the benefit, the proof and a single button.','Real Google reviews, services named the way clients say them, and WhatsApp as the conversion.','Identity drawn from each firm&#39;s own material, in plain HTML and CSS, fast and dependency free.'],
-  ['Três páginas montadas em três dias','Propostas enviadas, ainda sem resposta','Nenhum resultado de conversão para mostrar por enquanto'],
-  ['Three pages built in three days','Proposals sent, no reply yet','No conversion results to show for now'],
-  extra='''<div class="vitrine rev">
-    <a href="https://izza-eta.vercel.app/" target="_blank" rel="noopener"><img src="img/izza.jpg" alt="IZZA Accounting Services" width="1200" height="630" loading="lazy"><span>IZZA Accounting Services ↗</span></a>
-    <a href="https://claudia-mauve-gamma.vercel.app/" target="_blank" rel="noopener"><img src="img/claudia.jpg" alt="Claudia Lima Tax &amp; Accounting" width="1200" height="630" loading="lazy"><span>Claudia Lima Tax &amp; Accounting ↗</span></a>
+  ['Três páginas montadas em três dias','Duas donas aprovaram mostrar o trabalho neste portfólio','Nenhum resultado de conversão para mostrar por enquanto'],
+  ['Three pages built in three days','Two owners approved showing the work in this portfolio','No conversion results to show for now'],
+  extra='''<div class="telas rev">
+    <a class="desk" href="https://izza-eta.vercel.app/" target="_blank" rel="noopener"><img src="img/izza-desk.jpg" alt="Primeira tela do site da IZZA Accounting Services no computador" width="1440" height="750" loading="lazy"><span>IZZA Accounting Services ↗</span></a>
+    <a class="cel" href="https://claudia-mauve-gamma.vercel.app/" target="_blank" rel="noopener"><img src="img/claudia-celular.jpg" alt="Primeira tela do site da Claudia Lima Tax &amp; Accounting no celular" width="780" height="1520" loading="lazy"><span>Claudia Lima ↗</span></a>
   </div>'''),
 ]
 css='''
@@ -137,10 +137,12 @@ h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .galeria{display:flex;gap:12px;overflow-x:auto;margin:10px -22px 0;padding:0 22px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .galeria a{flex:none;scroll-snap-align:start;border-radius:12px;overflow:hidden;border:1px solid var(--linha);background:#111}
 .galeria img{height:230px;width:auto;max-width:none}
-.vitrine{display:grid;gap:14px;margin-top:26px}
-.vitrine a{display:block;text-decoration:none;background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.vitrine a:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.1)}
-.vitrine span{display:block;padding:12px 14px;font-size:14px;font-weight:600}
+.telas{margin-top:26px;display:grid;gap:14px}
+.telas a{display:block;text-decoration:none;background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.telas a:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.1)}
+.telas img{width:100%}
+.telas .cel{width:58%}
+.telas span{display:block;padding:11px 14px;font-size:14px;font-weight:600}
 .fim{text-align:center;border:0}.fim .w{display:flex;flex-direction:column;align-items:center}
 .fim h2{font-size:clamp(40px,12vw,84px)}
 .fim .nome{font-size:22px;font-weight:800;color:var(--acento);margin-top:26px}
@@ -153,14 +155,14 @@ h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .rev{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .rev.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.rolar i:after{animation:none}html{scroll-behavior:auto}}
-@media (min-width:700px){.grade{grid-template-columns:repeat(2,1fr)}.hab{grid-template-columns:repeat(2,1fr)}.vitrine{grid-template-columns:repeat(2,1fr)}.contatos{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:700px){.grade{grid-template-columns:repeat(2,1fr)}.hab{grid-template-columns:repeat(2,1fr)}.contatos{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1000px){
  html{scroll-snap-type:y proximity}.s{scroll-snap-align:start;padding:96px 0 64px}
  .dots{display:flex}.barra{padding:16px 22px}.w{padding:0 56px}
  .grade{grid-template-columns:repeat(3,1fr);gap:18px}.hab{grid-template-columns:repeat(4,1fr)}
  .tri{grid-template-columns:1fr 1.25fr 1fr;gap:30px}
  .cabeca{display:flex;justify-content:space-between;align-items:baseline;gap:24px}.cabeca .num{order:2;margin:0;white-space:nowrap}
- .vitrine{max-width:760px}
+ .telas{display:flex;align-items:flex-start;gap:18px}.telas img{height:300px;width:auto;max-width:none}.telas .cel{width:auto}
  .galeria{margin-inline:0;padding-inline:0}.galeria img{height:250px}
 }
 '''
