@@ -2,11 +2,8 @@ import html
 def t(pt,en): return f'<span class="pt">{pt}</span><span class="en">{en}</span>'
 def cab(n,pt,en): return f'<p class="num">{n} · {t(pt,en)}</p>'
 nums=[
- ('+60 mil','60k+','Leads gerados','Leads generated','Em três meses nos canais da Arena Afiliados, operação de time em que eu conduzia aquisição e conversão.','In three months across Arena Afiliados channels, a team operation where I ran acquisition and conversion.','c1'),
- ('+35 mil','35k+','Registros no funil','Sign-ups through the funnel','Leads que viraram registro no mesmo período, de maio a julho de 2026.','Leads that became sign-ups in the same period, May to July 2026.','c2'),
- ('10M+','10M+','Visualizações orgânicas','Organic views','Em um mês, com o sistema de conteúdo e a identidade visual de uma conta de 2,8 milhões de seguidores.','In one month, with the content system and visual identity of an account with 2.8 million followers.','c3'),
- ('R$ 10 → R$ 3','R$10 → R$3','Custo por lead','Cost per lead','Caiu de cerca de R$ 10 para menos de R$ 3 no canal de Telegram de um influenciador da agência.','Dropped from around R$10 to under R$3 on the Telegram channel of one of the agency&#39;s influencers.','c4'),
- ('+20 mil','20k+','Pessoas no canal','People in the channel','Entraram no mesmo canal depois que a conversão da entrada foi corrigida e a campanha ganhou escala.','Joined that same channel after the entry conversion was fixed and the campaign scaled.','c5'),
+ ('+60 mil','60k+','Leads em três meses','Leads in three months','Nos canais da Arena Afiliados, com +35 mil registros no mesmo período. Trabalho de time.','Across Arena Afiliados channels, with 35k+ sign-ups in the same period. A team effort.','c1'),
+ ('11 mi','11M','Visualizações em um mês','Views in one month','Na conta da Dupla Aposta, sem mídia paga, com o sistema de conteúdo e a identidade visual que eu montei.','On the Dupla Aposta account, with no paid media, using the content system and visual identity I built.','c3'),
  ('2º lugar','2nd place','Hackathon','Hackathon','Hackathon Brasil com Médicos Sem Fronteiras e ThoughtWorks, como UX designer do time.','Hackathon Brasil with Doctors Without Borders and ThoughtWorks, as the team&#39;s UX designer.','c6'),
 ]
 skills=[
@@ -36,14 +33,15 @@ def case(i,tp,te,sp,se,cp,ce,solp,sole,resp,rese,extra=''):
     lis=lambda xs:''.join(f'<li>{x}</li>' for x in xs)
     return f'''<section class="s caso" id="case{i}"><div class="w">
   <h2 class="rev">{t(tp,te)}</h2><p class="lead rev">{t(sp,se)}</p>
+  {extra}
   <div class="tri">
     <div class="col rev"><h3>{t('Contexto','Context')}</h3><p>{t(cp,ce)}</p></div>
     <div class="col rev"><h3>{t('O que eu fiz','What I did')}</h3><ol class="pt">{lis(solp)}</ol><ol class="en">{lis(sole)}</ol></div>
     <div class="col rev"><h3>{t('Resultado','Results')}</h3><ul class="pt">{lis(resp)}</ul><ul class="en">{lis(rese)}</ul></div>
-  </div>{extra}
+  </div>
 </div></section>'''
 cases=[
- case(1,'+60 mil leads e +35 mil registros em três meses para uma agência de influenciadores','60k+ leads and 35k+ sign-ups in three months for an influencer agency',
+ case(1,'Marca, site e páginas de afiliados para uma agência de influenciadores','Brand, website and affiliate pages for an influencer agency',
   'Na Arena Afiliados eu respondia por toda a comunicação visual, da marca da agência às páginas de cada afiliado, e depois passei a conduzir o funil.','At Arena Afiliados I owned all visual communication, from the agency brand to each affiliate&#39;s pages, and later came to run the funnel.',
   'A Arena é uma agência de performance que conecta influenciadores a campanhas de marcas. Cada influenciador tinha audiência própria, e o resultado dependia de post avulso e do relacionamento de cada um. Sem sistema, a conversão oscilava de uma semana para a outra.',
   'Arena is a performance agency that connects influencers to brand campaigns. Each influencer had their own audience, and results depended on one-off posts and personal relationships. With no system, conversion swung from week to week.',
@@ -51,15 +49,7 @@ cases=[
   ['Brand: I created Arena&#39;s logo, visual identity and website.','Affiliates: visual identity and landing pages for each influencer, each with its own look.','Funnel: offers, incentive mechanics and automated flows on Telegram and WhatsApp, from click to sign-up.'],
   ['+60 mil leads gerados nos canais','+35 mil registros de maio a julho de 2026','Recorde histórico de resultado mensal da agência','Trabalho de time, com a mesma máquina rodando em vários canais'],
   ['60k+ leads generated across channels','35k+ sign-ups from May to July 2026','The agency&#39;s all-time monthly record','Team effort, with the same machine running across several channels'],extra=G_ARENA),
- case(2,'Custo por lead de R$ 10 para menos de R$ 3, com mais de 20 mil pessoas no canal','Cost per lead from R$10 to under R$3, with 20k+ people in the channel',
-  'Como a gente corrigiu a conversão da entrada de um canal de Telegram antes de colocar escala em cima.','How we fixed the entry conversion of a Telegram channel before scaling it.',
-  'O canal de um influenciador da agência trazia lead a cerca de R$ 10. Quando o volume começou a subir, apareceu um problema: muita gente entrava e pouca seguia adiante no funil.',
-  'The channel of one of the agency&#39;s influencers was bringing leads at around R$10. As volume grew, a problem showed up: many people joined and few moved further down the funnel.',
-  ['Parei a escala e olhei a entrada: onde o lead chegava, o que via primeiro e o que era pedido dele.','Testei em sequência rápida vários fluxos de oferta, alguns com landing page própria.','Com a entrada convertendo, a campanha voltou a crescer com criativos novos.'],
-  ['Paused scaling and looked at the entry: where the lead landed, what they saw first and what was asked of them.','Ran several offer flows in quick succession, some with their own landing page.','Once the entry converted, the campaign grew again with new creatives.'],
-  ['Custo por lead de cerca de R$ 10 para menos de R$ 3','Mais de 20 mil pessoas no canal','Maior escala que esse canal já tinha alcançado','Agosto de 2026, trabalho de time'],
-  ['Cost per lead from around R$10 to under R$3','More than 20k people in the channel','The largest scale that channel had ever reached','August 2026, team effort']),
- case(3,'10 milhões de visualizações orgânicas em um mês numa conta de 2,8 milhões de seguidores','10 million organic views in one month on an account with 2.8 million followers',
+ case(2,'Conteúdo e identidade visual para uma conta de 2,8 milhões de seguidores','Content and visual identity for an account with 2.8 million followers',
   'Como designer de social media da Dupla Aposta, montei um sistema de conteúdo e uma identidade visual para reativar o engajamento da conta.','As Dupla Aposta&#39;s social media designer, I built a content system and a visual identity to bring the account&#39;s engagement back.',
   'A conta tinha audiência grande e pouco ritmo. Cada post era uma decisão isolada, sem padrão visual, sem formato recorrente e sem aproveitar o calendário esportivo.',
   'The account had a large audience and little rhythm. Every post was a one-off decision, with no visual pattern, no recurring formats and no use of the sports calendar.',
@@ -67,18 +57,26 @@ cases=[
   ['A consistent visual identity, so the account is recognized in the feed before the name is read.','Recurring formats the audience learns to expect.','Publishing tied to live events, plus daily polls in stories.'],
   ['11 milhões de visualizações em março, 173% acima de fevereiro','Crescimento sem mídia paga','Rotina de conteúdo que o time seguiu tocando'],
   ['11 million views in March, 173% above February','Growth with no paid media','A content routine the team kept running'],extra=G_DUPLA),
- case(4,'Três páginas para escritórios de contabilidade de brasileiros nos EUA','Three pages for accounting firms run by Brazilians in the US',
-  'Propostas de dezembro de 2026: texto, design e código, pensadas primeiro para o celular.','Proposals from December 2026: copy, design and code, built mobile first.',
-  'São escritórios com nota máxima e centenas de avaliações no Google, e um site que não mostra nada disso. O cliente deles resolve tudo pelo celular e pelo WhatsApp.',
-  'These firms have top ratings and hundreds of Google reviews, and websites that show none of it. Their clients sort everything out on their phones and on WhatsApp.',
-  ['Primeira tela com o benefício, a prova e um botão só.','Avaliações reais do Google, serviços pela frase que o cliente diz e WhatsApp como conversão.','Identidade tirada do material de cada escritório, em HTML e CSS puro, rápido e sem dependência.'],
-  ['A first screen with the benefit, the proof and a single button.','Real Google reviews, services named the way clients say them, and WhatsApp as the conversion.','Identity drawn from each firm&#39;s own material, in plain HTML and CSS, fast and dependency free.'],
-  ['Três páginas montadas em três dias','Duas donas aprovaram mostrar o trabalho neste portfólio','Nenhum resultado de conversão para mostrar por enquanto'],
-  ['Three pages built in three days','Two owners approved showing the work in this portfolio','No conversion results to show for now'],
+ case(3,'Sites novos para dois escritórios de contabilidade de brasileiros nos EUA','New websites for two accounting firms run by Brazilians in the US',
+  'Fiz o texto, o design e o código dos sites da IZZA Accounting Services e da Claudia Lima Tax &amp; Accounting.','I did the copy, design and code for the IZZA Accounting Services and Claudia Lima Tax &amp; Accounting websites.',
+  'Os dois escritórios têm nota 5,0 no Google, um com 135 avaliações e o outro com 227. Quem procura por eles chega pelo celular e fecha pelo WhatsApp. O site precisava mostrar essa reputação logo na primeira tela.',
+  'Both firms have a 5.0 rating on Google, one with 135 reviews and the other with 227. People looking for them arrive on their phones and close the deal on WhatsApp. The website had to show that reputation on the very first screen.',
+  ['Abri cada site com o que o cliente quer resolver, a nota do Google e um botão de WhatsApp.','Escrevi os serviços com as palavras de quem procura: imposto, abrir empresa, ITIN.','Criei a identidade de cada um a partir das cores e fotos que elas já usavam.'],
+  ['I opened each site with what the client wants solved, the Google rating and a WhatsApp button.','I wrote the services in the words people search for: taxes, opening a company, ITIN.','I built each identity from the colors and photos they already used.'],
+  ['Dois sites completos em poucos dias, do texto ao código','Primeira tela que cabe inteira no celular','Cada escritório com a sua cara'],
+  ['Two complete websites in a few days, from copy to code','A first screen that fits entirely on a phone','Each firm with its own look'],
   extra='''<div class="telas rev">
     <a class="desk" href="https://izza-eta.vercel.app/" target="_blank" rel="noopener"><img src="img/izza-desk.jpg" alt="Primeira tela do site da IZZA Accounting Services no computador" width="1440" height="750" loading="lazy"><span>IZZA Accounting Services ↗</span></a>
-    <a class="cel" href="https://claudia-mauve-gamma.vercel.app/" target="_blank" rel="noopener"><img src="img/claudia-celular.jpg" alt="Primeira tela do site da Claudia Lima Tax &amp; Accounting no celular" width="780" height="1520" loading="lazy"><span>Claudia Lima ↗</span></a>
+    <a class="desk" href="https://claudia-mauve-gamma.vercel.app/" target="_blank" rel="noopener"><img src="img/claudia-desk.jpg" alt="Primeira tela do site da Claudia Lima Tax &amp; Accounting no computador" width="1440" height="750" loading="lazy"><span>Claudia Lima Tax &amp; Accounting ↗</span></a>
   </div>'''),
+ case(4,'Um canal de Telegram arrumado na entrada antes de ganhar escala','A Telegram channel fixed at the entry before it scaled',
+  'Como a gente corrigiu a conversão da entrada de um canal de Telegram antes de colocar escala em cima.','How we fixed the entry conversion of a Telegram channel before scaling it.',
+  'O canal de um influenciador da agência trazia lead a cerca de R$ 10. Quando o volume começou a subir, apareceu um problema: muita gente entrava e pouca seguia adiante no funil.',
+  'The channel of one of the agency&#39;s influencers was bringing leads at around R$10. As volume grew, a problem showed up: many people joined and few moved further down the funnel.',
+  ['Parei a escala e olhei a entrada: onde o lead chegava, o que via primeiro e o que era pedido dele.','Testei em sequência rápida vários fluxos de oferta, alguns com landing page própria.','Com a entrada convertendo, a campanha voltou a crescer com criativos novos.'],
+  ['Paused scaling and looked at the entry: where the lead landed, what they saw first and what was asked of them.','Ran several offer flows in quick succession, some with their own landing page.','Once the entry converted, the campaign grew again with new creatives.'],
+  ['Custo por lead de cerca de R$ 10 para menos de R$ 3','Mais de 20 mil pessoas no canal','Maior escala que esse canal já tinha alcançado','Agosto de 2026, trabalho de time'],
+  ['Cost per lead from around R$10 to under R$3','More than 20k people in the channel','The largest scale that channel had ever reached','August 2026, team effort']),
 ]
 css='''
 *{box-sizing:border-box;margin:0;padding:0}
@@ -143,7 +141,6 @@ h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .telas a{display:block;text-decoration:none;background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .telas a:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.1)}
 .telas img{width:100%}
-.telas .cel{width:58%}
 .telas span{display:block;padding:11px 14px;font-size:14px;font-weight:600}
 .fim{text-align:center;border:0}.fim .w{display:flex;flex-direction:column;align-items:center}
 .fim h2{font-size:clamp(40px,12vw,84px)}
@@ -167,7 +164,7 @@ h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
  .grade{grid-template-columns:repeat(3,1fr);gap:18px}.hab{grid-template-columns:repeat(4,1fr)}
  .tri{grid-template-columns:1fr 1.25fr 1fr;gap:30px}
  .cabeca{display:flex;justify-content:space-between;align-items:baseline;gap:24px}.cabeca .num{order:2;margin:0;white-space:nowrap}
- .telas{display:flex;align-items:flex-start;gap:18px}.telas img{height:300px;width:auto;max-width:none}.telas .cel{width:auto}
+ .telas{grid-template-columns:1fr 1fr;gap:18px}
  .galeria{margin-inline:0;padding-inline:0}.galeria img{height:250px}
 }
 '''
@@ -209,18 +206,18 @@ page=f'''<!DOCTYPE html>
   <p class="txt rev">{t('Gosto de resolver o problema inteiro. Por isso pergunto o porquê antes de abrir o Figma e confiro o número depois que a entrega vai para o ar.','I like solving the whole problem. So I ask why before opening Figma, and I check the numbers after the work goes live.')}</p>
   <div class="chips rev"><span>🌐 {t('100% remoto','100% remote')}</span><span>🗓️ UTC-3, BRT</span></div>
 </div></section>
-<section class="s" id="numeros"><div class="w">
-  {H('02','Números','Key numbers')}
-  <p class="lead rev">{t('Número só faz sentido com contexto. Estes são alguns resultados de onde trabalhei.','Numbers only mean something in context. Here are some results from places I&#39;ve worked.')}</p>
-  <div class="grade">{''.join(f'<div class="card rev" style="--k:var(--{k})"><b>{t(a,b)}</b><strong>{t(c,d)}</strong><p>{t(e,f)}</p></div>' for a,b,c,d,e,f,k in nums)}</div>
-</div></section>
 <section class="s" id="skills"><div class="w">
-  {H('03','Competências e ferramentas','Skills and tools')}
+  {H('02','Competências e ferramentas','Skills and tools')}
   <div class="hab">{''.join(f'<div class="rev"><h3>{t(a,b)}</h3><p>{t(c,d)}</p></div>' for a,b,c,d in skills)}</div>
 </div></section>
 <section class="s" id="trajetoria"><div class="w">
-  {H('04','Trajetória','Career path')}
+  {H('03','Trajetória','Career path')}
   <ul class="linha">{''.join(f'<li class="rev"><h3>{t(c[0],c[1])}</h3><em>{t(c[2],c[3])}</em><p>{t(c[4],c[5])}</p>'+(('<ul class="pt">'+''.join(f'<li>{x}</li>' for x in c[6])+'</ul><ul class="en">'+''.join(f'<li>{x}</li>' for x in c[7])+'</ul>') if len(c)>6 else '')+'</li>' for c in career)}</ul>
+</div></section>
+<section class="s" id="numeros"><div class="w">
+  {H('04','Alguns números','A few numbers')}
+  <p class="lead rev">{t('Alguns resultados que saíram desses trabalhos.','A few results that came out of this work.')}</p>
+  <div class="grade">{''.join(f'<div class="card rev" style="--k:var(--{k})"><b>{t(a,b)}</b><strong>{t(c,d)}</strong><p>{t(e,f)}</p></div>' for a,b,c,d,e,f,k in nums)}</div>
 </div></section>
 <section class="s divisor" id="cases"><div class="w">
   <h1 class="rev">Cases</h1>
