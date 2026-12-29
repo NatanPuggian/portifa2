@@ -30,6 +30,7 @@ career=[
 def gal(itens,rot_pt,rot_en):
     return '<p class="rot rev">'+t(rot_pt,rot_en)+'</p><div class="galeria rev">'+''.join(f'<a href="img/{f}.jpg" target="_blank" rel="noopener"><img src="img/{f}.jpg" alt="{html.escape(a)}" width="{w}" height="{h}" loading="lazy"></a>' for f,a,w,h in itens)+'</div>'
 G_ARENA=gal([('arena-marca','Logo e identidade visual da Arena',1400,527),('arena-site','Site da Arena',1400,349),('arena-lp1','Landing page de afiliada',1081,760),('arena-lp2','Peça de campanha de afiliado',608,760),('arena-lp3','Identidade de campanha de afiliado',608,760),('arena-lp5','Landing page de afiliado',1081,760)],'Marca da Arena, site e páginas dos afiliados. Arraste para o lado.','Arena brand, website and affiliate pages. Swipe sideways.')
+G_ARENA+='<a class="elo rev" href="https://www.arenaafiliados.com.br/" target="_blank" rel="noopener">'+t('Ver o site da Arena','See the Arena website')+' ↗</a>'
 G_DUPLA=gal([('dupla-1','Resumo do mês no Instagram: 11 milhões de visualizações',464,760),('dupla-2','Post da Dupla Aposta',454,760),('dupla-3','Post da Dupla Aposta',474,760),('dupla-4','Post da Dupla Aposta',456,760),('dupla-5','Post da Dupla Aposta',454,760),('dupla-6','Post da Dupla Aposta',454,760)],'O resumo do mês e alguns dos posts. Arraste para o lado.','The monthly summary and some of the posts. Swipe sideways.')
 def case(i,tp,te,sp,se,cp,ce,solp,sole,resp,rese,extra=''):
     lis=lambda xs:''.join(f'<li>{x}</li>' for x in xs)
@@ -137,6 +138,7 @@ h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .galeria{display:flex;gap:12px;overflow-x:auto;margin:10px -22px 0;padding:0 22px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .galeria a{flex:none;scroll-snap-align:start;border-radius:12px;overflow:hidden;border:1px solid var(--linha);background:#111}
 .galeria img{height:230px;width:auto;max-width:none}
+.elo{display:inline-block;margin-top:6px;font-size:15px;font-weight:700;color:var(--acento);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
 .telas{margin-top:26px;display:grid;gap:14px}
 .telas a{display:block;text-decoration:none;background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .telas a:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.1)}
